@@ -1,0 +1,11 @@
+{
+  "title": "Unicode Line Breaking Algorithm",
+  "modules": {
+    "foundational": "foundational.ttl",
+    "language": "language.ttl",
+    "conformance": "conformance.ttl",
+    "definitions": "definitions.ttl",
+    "line-break-classes": "line-break-classes.ttl",
+    "rules": "rules.ttl"
+  }
+}

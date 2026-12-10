@@ -1,0 +1,34 @@
+@prefix uax14: <https://hiltonroscoe.com/ns/gufo/uax14#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix cq: <https://hiltonroscoe.com/ns/gufo/cq#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+
+<https://hiltonroscoe.com/ns/gufo/uax14#conformance-cq> a owl:Ontology ;
+    dc:title "gUFO-Unicode Line Breaking Algorithm conformance questions"@en ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    rdfs:comment "Positive: two clauses. Negative: a third clause is inconsistent."@en .
+
+dcterms:license a owl:AnnotationProperty .
+
+<https://hiltonroscoe.com/ns/gufo/uax14#cq-two-clauses> a cq:Question ;
+    cq:id "two-conformance-clauses" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 2 ;
+    rdfs:comment "Section 4.1 states two conformance clauses."@en ;
+    cq:sparql """PREFIX uax14: <https://hiltonroscoe.com/ns/gufo/uax14#>
+            SELECT ?clause WHERE { ?clause a uax14:ConformanceClause }""" .
+
+<https://hiltonroscoe.com/ns/gufo/uax14#cq-third-clause> a cq:Question ;
+    cq:id "third-conformance-clause" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    rdfs:comment "A third conformance clause is not this revision."@en ;
+    cq:probe """@prefix uax14: <https://hiltonroscoe.com/ns/gufo/uax14#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+uax14:c3 a uax14:ConformanceClause ;
+    owl:differentFrom uax14:c1 , uax14:c2 .""" .
+

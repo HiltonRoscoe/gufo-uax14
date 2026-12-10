@@ -1,0 +1,56 @@
+@prefix uax14: <https://hiltonroscoe.com/ns/gufo/uax14#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+
+<https://hiltonroscoe.com/ns/gufo/uax14#foundational-abox> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/uax14#> ;
+    dc:title "gUFO-Unicode Line Breaking Algorithm spine examples"@en ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    rdfs:comment """
+        Phase 1 examples. Citation individuals for the pinned edition and the
+        documents the algorithm depends on. This module declares no domain class.
+        cit:citedEdition, cit:modeledBy, and cit:modeledEdition stay in
+        ontology/references.ttl, which the gate does not load.
+    """@en .
+
+# The pinned edition. Not a second publication kind.
+uax14:annex14 a markup:NormativePublication , markup:HostSpecification ;
+    rdfs:label "UAX #14 revision 57"@en ;
+    rdfs:comment "Unicode Standard Annex #14, Unicode Line Breaking Algorithm, revision 57, dated 2026-09-01, the annex of Unicode 18.0.0. This is the pinned edition. The undated latest URL is not this edition."@en ;
+    markup:defines uax14:lineBreakingAlgorithm .
+
+# T4. No ontology is imported.
+uax14:unicodeStandard a markup:ReferencedPublication ;
+    rdfs:label "The Unicode Standard, Version 18.0.0"@en ;
+    rdfs:comment "Cited edition. This annex is part of that version. gufo-unicode-core has no ontology. T4: not an import."@en .
+
+uax14:characterDatabase a markup:ReferencedPublication ;
+    rdfs:label "Unicode Character Database for Unicode 18.0.0"@en ;
+    rdfs:comment "Cited database that assigns line breaking classes, including LineBreak.txt and DerivedLineBreak.txt, and the line-break test file. T4: not an import. No character class is declared in this ontology."@en .
+
+uax14:uax11 a markup:ReferencedPublication ;
+    rdfs:label "UAX #11, East Asian Width"@en ;
+    rdfs:comment "Cited by the tailorable rules that consult East Asian width. Catalog key UAX11 in the linked UAX #41. No ontology is published for that annex. T4: not an import. Width classes are not declared here."@en .
+
+uax14:uts18 a markup:ReferencedPublication ;
+    rdfs:label "UTS #18, Unicode Regular Expressions"@en ;
+    rdfs:comment "Cited as the regular-expression notation the rules share with UAX #29. No repository. T4: not an import."@en .
+
+uax14:uts51 a markup:ReferencedPublication ;
+    rdfs:label "UTS #51, Unicode Emoji"@en ;
+    rdfs:comment "Cited for emoji modifier identity used when reading the emoji base and emoji modifier classes. The repository has no ontology. T4: not an import. Emoji-sequence classes are not declared here."@en .
+
+# T2 publications. Edition strings are in ontology/references.ttl. Not imports.
+uax14:uax41 a markup:ReferencedPublication ;
+    rdfs:label "UAX #41, as linked from revision 57"@en ;
+    rdfs:comment "The references section points at Unicode Standard Annex #41 through tr41-38.html. T2: the citation record is not in this reasoned module, and this module does not import the UAX #41 ontology."@en .
+
+uax14:uax29 a markup:ReferencedPublication ;
+    rdfs:label "UAX #29, as catalogued by the linked UAX #41"@en ;
+    rdfs:comment "The rule notation is the notation of catalog key UAX29. T2: not an import. A line break rule is not a segmentation boundary."@en .

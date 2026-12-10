@@ -1,0 +1,94 @@
+@prefix uax14: <https://hiltonroscoe.com/ns/gufo/uax14#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+
+<https://hiltonroscoe.com/ns/gufo/uax14#clauses> a owl:Ontology ;
+    dc:title "gUFO-Unicode Line Breaking Algorithm clause manifest"@en ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    rdfs:comment "Leaf-clause enumeration for the pinned UAX #14 revision 57. Numbers and headings only. Terms are https://hiltonroscoe.com/ns/gufo/coverage#. Not part of the reasoned ontology. Sections that are narrative, history, customization examples, implementation notes, tests, or the modification list are not leaves of this claim."@en .
+
+dcterms:license a owl:AnnotationProperty .
+
+uax14:Clause-2-definitions a cov:Clause ;
+    cov:clauseNumber "2-definitions" ;
+    cov:clauseTitle "2 Definitions" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" .
+
+uax14:Clause-4-1-conformance a cov:Clause ;
+    cov:clauseNumber "4-1-conformance" ;
+    cov:clauseTitle "4.1 Conformance Requirements" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+uax14:Clause-5-1-line-break-classes a cov:Clause ;
+    cov:clauseNumber "5-1-line-break-classes" ;
+    cov:clauseTitle "5.1 Description of Line Breaking Properties" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" .
+
+uax14:Clause-5-character-assignments a cov:Clause ;
+    cov:clauseNumber "5-character-assignments" ;
+    cov:clauseTitle "Line breaking class assignment" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" .
+
+uax14:Clause-6-line-breaking-algorithm a cov:Clause ;
+    cov:clauseNumber "6-line-breaking-algorithm" ;
+    cov:clauseTitle "6 Line Breaking Algorithm" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P5" .
+
+uax14:Clause-6-rule-order a cov:Clause ;
+    cov:clauseNumber "6-rule-order" ;
+    cov:clauseTitle "6 rule order" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P5" .
+
+uax14:Clause-6-1-non-tailorable-rules a cov:Clause ;
+    cov:clauseNumber "6-1-non-tailorable-rules" ;
+    cov:clauseTitle "6.1 Non-tailorable Line Breaking Rules" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P5" .
+
+uax14:Clause-6-2-tailorable-rules a cov:Clause ;
+    cov:clauseNumber "6-2-tailorable-rules" ;
+    cov:clauseTitle "6.2 Tailorable Line Breaking Rules" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P5" .
+
+uax14:Clause-6-first-match a cov:Clause ;
+    cov:clauseNumber "6-first-match" ;
+    cov:clauseTitle "6 first-match scan" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P5" .
+
+uax14:Clause-6-external-properties a cov:Clause ;
+    cov:clauseNumber "6-external-properties" ;
+    cov:clauseTitle "East Asian width, General_Category, and Extended_Pictographic" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P5" .
+
+uax14:Clause-7-deleted-pair-table a cov:Clause ;
+    cov:clauseNumber "7-deleted-pair-table" ;
+    cov:clauseTitle "7 Deleted" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P5" .
+

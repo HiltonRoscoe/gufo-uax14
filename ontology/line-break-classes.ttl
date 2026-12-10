@@ -1,0 +1,270 @@
+@prefix uax14: <https://hiltonroscoe.com/ns/gufo/uax14#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+
+dcterms:license a owl:AnnotationProperty .
+skos:definition a owl:AnnotationProperty .
+cov:clauseNumber a owl:AnnotationProperty .
+
+<https://hiltonroscoe.com/ns/gufo/uax14#line-break-classes> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/uax14#> ;
+    dc:title "gUFO-Unicode Line Breaking Algorithm classes"@en ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    rdfs:comment """Reference rows, before any axiom.
+gUFO and markup are imported through the spine. No other ontology is imported.
+UAX #41 is T2. The citation-record module is ontology/references.ttl.
+The cited edition is the link to tr41-38.html. The modeled edition is UAX #41 revision 38, 2026-10-01.
+Not an import of https://hiltonroscoe.com/ns/gufo/uax41#. A catalog key is not a line breaking class.
+UAX #29 is T2. The regex notation is cited through catalog key UAX29.
+The modeled edition is UAX #29 revision 49, 2026-09-01.
+Not an import. A line break rule is not a segmentation boundary, so there is no alignsWith.
+The Unicode Standard, the character database, UAX #11, UTS #18, and UTS #51 are T4.
+No character class, East Asian width, general category, extended pictographic, or emoji-sequence class is declared here.
+UAX #9, UTS #55, UTS #35, CLDR, UTS #10, UAX #53, and UTN #54 are mentioned and are not incorporated.
+
+        Phase 4. The forty-nine line breaking classes of Table 1. No character is declared.
+        LB1 replaces AI, CB, CJ, SA, SG, and XX. The four unambiguous default replacements are stated.
+        SA has two defaults that depend on General_Category, which is not declared here, so SA has no defaultResolution.
+        CB is replaced only when an outside criterion supplies a class, so CB has no defaultResolution.
+    """@en .
+uax14:LineBreakClass a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "line breaking class"@en ;
+    skos:definition "An abstract individual that names one line breaking class of this revision."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. Table 1 names forty-nine classes and no fiftieth. The set is closed. A value assigned to a code point stays in the character database."@en ;
+    cov:clauseNumber "5-1-line-break-classes" .
+uax14:LineBreakClass owl:equivalentClass [
+        a owl:Class ;
+        owl:oneOf ( uax14:bk uax14:cr uax14:lf uax14:cm uax14:nl uax14:sg uax14:wj uax14:zw uax14:gl uax14:sp uax14:zwj uax14:b2 uax14:ba uax14:bb uax14:hy uax14:hh uax14:cb uax14:cl uax14:cp uax14:ex uax14:in uax14:ns uax14:op uax14:qu uax14:is uax14:nu uax14:po uax14:pr uax14:sy uax14:ai uax14:ak uax14:al uax14:ap uax14:as uax14:cj uax14:eb uax14:em uax14:h2 uax14:h3 uax14:hl uax14:id uax14:jl uax14:jv uax14:jt uax14:ri uax14:sa uax14:vf uax14:vi uax14:xx )
+    ] .
+[] a owl:AllDifferent ;
+    owl:members ( uax14:bk uax14:cr uax14:lf uax14:cm uax14:nl uax14:sg uax14:wj uax14:zw uax14:gl uax14:sp uax14:zwj uax14:b2 uax14:ba uax14:bb uax14:hy uax14:hh uax14:cb uax14:cl uax14:cp uax14:ex uax14:in uax14:ns uax14:op uax14:qu uax14:is uax14:nu uax14:po uax14:pr uax14:sy uax14:ai uax14:ak uax14:al uax14:ap uax14:as uax14:cj uax14:eb uax14:em uax14:h2 uax14:h3 uax14:hl uax14:id uax14:jl uax14:jv uax14:jt uax14:ri uax14:sa uax14:vf uax14:vi uax14:xx ) .
+uax14:NonTailorableLineBreakClass a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf uax14:LineBreakClass ;
+    rdfs:label "non-tailorable line breaking class"@en ;
+    skos:definition "A line breaking class Table 1 groups as non-tailorable."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. Table 1 places these eleven classes in the non-tailorable group, including SG. Section 6.1 names ten of them in its required-behavior sentence and does not name SG there. SG stays in the table group because a surrogate does not occur in well-formed text. No owner axiom of a line breaking class is false of this subclass."@en ;
+    cov:clauseNumber "5-1-line-break-classes" .
+uax14:NonTailorableLineBreakClass owl:equivalentClass [
+        a owl:Class ;
+        owl:oneOf ( uax14:bk uax14:cr uax14:lf uax14:cm uax14:nl uax14:sg uax14:wj uax14:zw uax14:gl uax14:sp uax14:zwj )
+    ] .
+uax14:BreakOpportunityClass a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf uax14:LineBreakClass ;
+    rdfs:label "break-opportunity line breaking class"@en ;
+    skos:definition "A line breaking class Table 1 groups as providing a break opportunity."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. No owner axiom of a line breaking class is false of this subclass."@en ;
+    cov:clauseNumber "5-1-line-break-classes" .
+uax14:BreakOpportunityClass owl:equivalentClass [
+        a owl:Class ;
+        owl:oneOf ( uax14:b2 uax14:ba uax14:bb uax14:hy uax14:hh uax14:cb )
+    ] .
+uax14:BreakProhibitingClass a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf uax14:LineBreakClass ;
+    rdfs:label "break-prohibiting line breaking class"@en ;
+    skos:definition "A line breaking class Table 1 groups as prohibiting a break."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. No owner axiom of a line breaking class is false of this subclass."@en ;
+    cov:clauseNumber "5-1-line-break-classes" .
+uax14:BreakProhibitingClass owl:equivalentClass [
+        a owl:Class ;
+        owl:oneOf ( uax14:cl uax14:cp uax14:ex uax14:in uax14:ns uax14:op uax14:qu )
+    ] .
+uax14:NumericContextClass a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf uax14:LineBreakClass ;
+    rdfs:label "numeric-context line breaking class"@en ;
+    skos:definition "A line breaking class Table 1 groups in numeric context."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. No owner axiom of a line breaking class is false of this subclass."@en ;
+    cov:clauseNumber "5-1-line-break-classes" .
+uax14:NumericContextClass owl:equivalentClass [
+        a owl:Class ;
+        owl:oneOf ( uax14:is uax14:nu uax14:po uax14:pr uax14:sy )
+    ] .
+uax14:OtherLineBreakClass a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf uax14:LineBreakClass ;
+    rdfs:label "other line breaking class"@en ;
+    skos:definition "A line breaking class Table 1 groups under other characters."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. No owner axiom of a line breaking class is false of this subclass."@en ;
+    cov:clauseNumber "5-1-line-break-classes" .
+uax14:OtherLineBreakClass owl:equivalentClass [
+        a owl:Class ;
+        owl:oneOf ( uax14:ai uax14:ak uax14:al uax14:ap uax14:as uax14:cj uax14:eb uax14:em uax14:h2 uax14:h3 uax14:hl uax14:id uax14:jl uax14:jv uax14:jt uax14:ri uax14:sa uax14:vf uax14:vi uax14:xx )
+    ] .
+[] a owl:AllDisjointClasses ;
+    owl:members ( uax14:NonTailorableLineBreakClass uax14:BreakOpportunityClass uax14:BreakProhibitingClass uax14:NumericContextClass uax14:OtherLineBreakClass ) .
+
+uax14:ResolvableLineBreakClass a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf uax14:LineBreakClass ;
+    rdfs:label "resolvable line breaking class"@en ;
+    skos:definition "A line breaking class LB1 replaces before the later rules."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The six classes are AI, CB, CJ, SA, SG, and XX. SG is also in the non-tailorable table group. No owner axiom of a line breaking class is false of this subclass."@en ;
+    cov:clauseNumber "6-1-non-tailorable-rules" .
+uax14:ResolvableLineBreakClass owl:equivalentClass [
+        a owl:Class ;
+        owl:oneOf ( uax14:ai uax14:cb uax14:cj uax14:sa uax14:sg uax14:xx )
+    ] .
+
+uax14:defaultResolution a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "default resolution"@en ;
+    skos:definition "The class LB1 uses for a resolvable class when no outside criterion selects another class."@en ;
+    rdfs:comment "Functional. SA is not given a value: its two defaults depend on General_Category, which this ontology does not declare. CB is not given a value: LB1 leaves it to an outside criterion."@en ;
+    rdfs:domain uax14:ResolvableLineBreakClass ;
+    rdfs:range uax14:LineBreakClass ;
+    cov:clauseNumber "6-1-non-tailorable-rules" .
+
+uax14:bk a uax14:LineBreakClass, uax14:NonTailorableLineBreakClass ;
+    rdfs:label "BK mandatory break"@en .
+
+uax14:cr a uax14:LineBreakClass, uax14:NonTailorableLineBreakClass ;
+    rdfs:label "CR carriage return"@en .
+
+uax14:lf a uax14:LineBreakClass, uax14:NonTailorableLineBreakClass ;
+    rdfs:label "LF line feed"@en .
+
+uax14:cm a uax14:LineBreakClass, uax14:NonTailorableLineBreakClass ;
+    rdfs:label "CM combining mark"@en .
+
+uax14:nl a uax14:LineBreakClass, uax14:NonTailorableLineBreakClass ;
+    rdfs:label "NL next line"@en .
+
+uax14:sg a uax14:LineBreakClass, uax14:NonTailorableLineBreakClass, uax14:ResolvableLineBreakClass ;
+    uax14:defaultResolution uax14:al ;
+    rdfs:label "SG surrogate"@en .
+
+uax14:wj a uax14:LineBreakClass, uax14:NonTailorableLineBreakClass ;
+    rdfs:label "WJ word joiner"@en .
+
+uax14:zw a uax14:LineBreakClass, uax14:NonTailorableLineBreakClass ;
+    rdfs:label "ZW zero width space"@en .
+
+uax14:gl a uax14:LineBreakClass, uax14:NonTailorableLineBreakClass ;
+    rdfs:label "GL glue"@en .
+
+uax14:sp a uax14:LineBreakClass, uax14:NonTailorableLineBreakClass ;
+    rdfs:label "SP space"@en .
+
+uax14:zwj a uax14:LineBreakClass, uax14:NonTailorableLineBreakClass ;
+    rdfs:label "ZWJ zero width joiner"@en .
+
+uax14:b2 a uax14:LineBreakClass, uax14:BreakOpportunityClass ;
+    rdfs:label "B2 break before and after"@en .
+
+uax14:ba a uax14:LineBreakClass, uax14:BreakOpportunityClass ;
+    rdfs:label "BA break after"@en .
+
+uax14:bb a uax14:LineBreakClass, uax14:BreakOpportunityClass ;
+    rdfs:label "BB break before"@en .
+
+uax14:hy a uax14:LineBreakClass, uax14:BreakOpportunityClass ;
+    rdfs:label "HY hyphen"@en .
+
+uax14:hh a uax14:LineBreakClass, uax14:BreakOpportunityClass ;
+    rdfs:label "HH unambiguous hyphen"@en .
+
+uax14:cb a uax14:LineBreakClass, uax14:BreakOpportunityClass, uax14:ResolvableLineBreakClass ;
+    rdfs:label "CB contingent break"@en .
+
+uax14:cl a uax14:LineBreakClass, uax14:BreakProhibitingClass ;
+    rdfs:label "CL close punctuation"@en .
+
+uax14:cp a uax14:LineBreakClass, uax14:BreakProhibitingClass ;
+    rdfs:label "CP close parenthesis"@en .
+
+uax14:ex a uax14:LineBreakClass, uax14:BreakProhibitingClass ;
+    rdfs:label "EX exclamation or interrogation"@en .
+
+uax14:in a uax14:LineBreakClass, uax14:BreakProhibitingClass ;
+    rdfs:label "IN inseparable"@en .
+
+uax14:ns a uax14:LineBreakClass, uax14:BreakProhibitingClass ;
+    rdfs:label "NS nonstarter"@en .
+
+uax14:op a uax14:LineBreakClass, uax14:BreakProhibitingClass ;
+    rdfs:label "OP open punctuation"@en .
+
+uax14:qu a uax14:LineBreakClass, uax14:BreakProhibitingClass ;
+    rdfs:label "QU quotation"@en .
+
+uax14:is a uax14:LineBreakClass, uax14:NumericContextClass ;
+    rdfs:label "IS infix numeric separator"@en .
+
+uax14:nu a uax14:LineBreakClass, uax14:NumericContextClass ;
+    rdfs:label "NU numeric"@en .
+
+uax14:po a uax14:LineBreakClass, uax14:NumericContextClass ;
+    rdfs:label "PO postfix numeric"@en .
+
+uax14:pr a uax14:LineBreakClass, uax14:NumericContextClass ;
+    rdfs:label "PR prefix numeric"@en .
+
+uax14:sy a uax14:LineBreakClass, uax14:NumericContextClass ;
+    rdfs:label "SY symbol allowing a break after"@en .
+
+uax14:ai a uax14:LineBreakClass, uax14:OtherLineBreakClass, uax14:ResolvableLineBreakClass ;
+    uax14:defaultResolution uax14:al ;
+    rdfs:label "AI ambiguous"@en .
+
+uax14:ak a uax14:LineBreakClass, uax14:OtherLineBreakClass ;
+    rdfs:label "AK aksara"@en .
+
+uax14:al a uax14:LineBreakClass, uax14:OtherLineBreakClass ;
+    rdfs:label "AL ordinary alphabetic or symbol"@en .
+
+uax14:ap a uax14:LineBreakClass, uax14:OtherLineBreakClass ;
+    rdfs:label "AP aksara pre-base"@en .
+
+uax14:as a uax14:LineBreakClass, uax14:OtherLineBreakClass ;
+    rdfs:label "AS aksara start"@en .
+
+uax14:cj a uax14:LineBreakClass, uax14:OtherLineBreakClass, uax14:ResolvableLineBreakClass ;
+    uax14:defaultResolution uax14:ns ;
+    rdfs:label "CJ conditional Japanese starter"@en .
+
+uax14:eb a uax14:LineBreakClass, uax14:OtherLineBreakClass ;
+    rdfs:label "EB emoji base"@en .
+
+uax14:em a uax14:LineBreakClass, uax14:OtherLineBreakClass ;
+    rdfs:label "EM emoji modifier"@en .
+
+uax14:h2 a uax14:LineBreakClass, uax14:OtherLineBreakClass ;
+    rdfs:label "H2 Hangul LV syllable"@en .
+
+uax14:h3 a uax14:LineBreakClass, uax14:OtherLineBreakClass ;
+    rdfs:label "H3 Hangul LVT syllable"@en .
+
+uax14:hl a uax14:LineBreakClass, uax14:OtherLineBreakClass ;
+    rdfs:label "HL Hebrew letter"@en .
+
+uax14:id a uax14:LineBreakClass, uax14:OtherLineBreakClass ;
+    rdfs:label "ID ideograph"@en .
+
+uax14:jl a uax14:LineBreakClass, uax14:OtherLineBreakClass ;
+    rdfs:label "JL Hangul leading jamo"@en .
+
+uax14:jv a uax14:LineBreakClass, uax14:OtherLineBreakClass ;
+    rdfs:label "JV Hangul vowel jamo"@en .
+
+uax14:jt a uax14:LineBreakClass, uax14:OtherLineBreakClass ;
+    rdfs:label "JT Hangul trailing jamo"@en .
+
+uax14:ri a uax14:LineBreakClass, uax14:OtherLineBreakClass ;
+    rdfs:label "RI regional indicator"@en .
+
+uax14:sa a uax14:LineBreakClass, uax14:OtherLineBreakClass, uax14:ResolvableLineBreakClass ;
+    rdfs:label "SA complex-context dependent"@en .
+
+uax14:vf a uax14:LineBreakClass, uax14:OtherLineBreakClass ;
+    rdfs:label "VF virama final"@en .
+
+uax14:vi a uax14:LineBreakClass, uax14:OtherLineBreakClass ;
+    rdfs:label "VI virama"@en .
+
+uax14:xx a uax14:LineBreakClass, uax14:OtherLineBreakClass, uax14:ResolvableLineBreakClass ;
+    uax14:defaultResolution uax14:al ;
+    rdfs:label "XX unknown"@en .
+

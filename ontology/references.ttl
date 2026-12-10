@@ -1,0 +1,31 @@
+@prefix uax14: <https://hiltonroscoe.com/ns/gufo/uax14#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix cit: <https://hiltonroscoe.com/ns/gufo/citation#> .
+
+<https://hiltonroscoe.com/ns/gufo/uax14#references> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/uax14#> , <https://hiltonroscoe.com/ns/gufo/citation#> ;
+    dc:title "gUFO-Unicode Line Breaking Algorithm citation records"@en ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    rdfs:comment """
+        T2 records for the two incorporated documents that already have an ontology.
+        This file is not part of the reasoned graph.
+        The cited edition string is not the modeled edition string, so the row is T2.
+        The spine does not import this file, the citation vocabulary, or the ontologies named below.
+    """@en .
+
+uax14:uax41 cit:citedEdition "Unicode Standard Annex #41, Common References for Unicode Standard Annexes, tr41-38.html, as linked from UAX #14 revision 57" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/uax41#> .
+
+<https://hiltonroscoe.com/ns/gufo/uax41#> cit:modeledEdition "UAX #41 revision 38, 2026-10-01, Unicode 18.0.0" .
+
+uax14:uax29 cit:citedEdition "Unicode Standard Annex #29, Unicode Text Segmentation, catalog key UAX29 in the linked UAX #41 revision 38" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/uax29#> .
+
+<https://hiltonroscoe.com/ns/gufo/uax29#> cit:modeledEdition "UAX #29 revision 49, 2026-09-01, Unicode 18.0.0" .
