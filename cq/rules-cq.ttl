@@ -1,0 +1,96 @@
+@prefix uax14: <https://hiltonroscoe.com/ns/gufo/uax14#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix cq: <https://hiltonroscoe.com/ns/gufo/cq#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+
+<https://hiltonroscoe.com/ns/gufo/uax14#rules-cq> a owl:Ontology ;
+    dc:title "gUFO-Unicode Line Breaking Algorithm rule questions"@en ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    rdfs:comment "Positive: forty-four rules, thirteen non-tailorable, thirty-one tailorable, and the order across the two sections. Negative: LB1 is not tailorable, and it has one successor."@en .
+
+dcterms:license a owl:AnnotationProperty .
+
+<https://hiltonroscoe.com/ns/gufo/uax14#cq-forty-four-rules> a cq:Question ;
+    cq:id "forty-four-rules" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 44 ;
+    rdfs:comment "This revision names forty-four rules."@en ;
+    cq:sparql """PREFIX uax14: <https://hiltonroscoe.com/ns/gufo/uax14#>
+            SELECT ?rule WHERE { ?rule a uax14:LineBreakRule }""" .
+
+<https://hiltonroscoe.com/ns/gufo/uax14#cq-thirteen-non-tailorable-rules> a cq:Question ;
+    cq:id "thirteen-non-tailorable-rules" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 13 ;
+    rdfs:comment "Section 6.1 names thirteen rules."@en ;
+    cq:sparql """PREFIX uax14: <https://hiltonroscoe.com/ns/gufo/uax14#>
+            SELECT ?rule WHERE { ?rule a uax14:NonTailorableRule }""" .
+
+<https://hiltonroscoe.com/ns/gufo/uax14#cq-thirty-one-tailorable-rules> a cq:Question ;
+    cq:id "thirty-one-tailorable-rules" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 31 ;
+    rdfs:comment "Section 6.2 names thirty-one rules."@en ;
+    cq:sparql """PREFIX uax14: <https://hiltonroscoe.com/ns/gufo/uax14#>
+            SELECT ?rule WHERE { ?rule a uax14:TailorableRule }""" .
+
+<https://hiltonroscoe.com/ns/gufo/uax14#cq-lb1-precedes-lb2> a cq:Question ;
+    cq:id "lb1-precedes-lb2" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    rdfs:comment "LB1 is immediately before LB2."@en ;
+    cq:sparql """PREFIX uax14: <https://hiltonroscoe.com/ns/gufo/uax14#>
+            ASK { uax14:lb1 uax14:immediatelyPrecedes uax14:lb2 }""" .
+
+<https://hiltonroscoe.com/ns/gufo/uax14#cq-lb12-precedes-lb12a> a cq:Question ;
+    cq:id "lb12-precedes-lb12a" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    rdfs:comment "The non-tailorable list hands off to the tailorable list at LB12."@en ;
+    cq:sparql """PREFIX uax14: <https://hiltonroscoe.com/ns/gufo/uax14#>
+            ASK { uax14:lb12 uax14:immediatelyPrecedes uax14:lb12a }""" .
+
+<https://hiltonroscoe.com/ns/gufo/uax14#cq-rule-kinds-disjoint> a cq:Question ;
+    cq:id "rule-kinds-disjoint" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left uax14:NonTailorableRule ;
+    cq:right uax14:TailorableRule ;
+    rdfs:comment "A non-tailorable rule is not a tailorable rule."@en .
+
+<https://hiltonroscoe.com/ns/gufo/uax14#cq-lb1-is-not-tailorable> a cq:Question ;
+    cq:id "lb1-is-not-tailorable" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    rdfs:comment "LB1 is not a tailorable rule."@en ;
+    cq:probe """@prefix uax14: <https://hiltonroscoe.com/ns/gufo/uax14#> .
+uax14:lb1 a uax14:TailorableRule .""" .
+
+<https://hiltonroscoe.com/ns/gufo/uax14#cq-lb1-has-one-successor> a cq:Question ;
+    cq:id "lb1-has-one-successor" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    rdfs:comment "LB1 has one immediate successor."@en ;
+    cq:probe """@prefix uax14: <https://hiltonroscoe.com/ns/gufo/uax14#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+uax14:immediatelyPrecedes a owl:ObjectProperty .
+uax14:lb1 uax14:immediatelyPrecedes uax14:lb3 .""" .
+
+<https://hiltonroscoe.com/ns/gufo/uax14#cq-forty-fifth-rule> a cq:Question ;
+    cq:id "forty-fifth-rule" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    rdfs:comment "A forty-fifth rule is not this revision."@en ;
+    cq:probe """@prefix uax14: <https://hiltonroscoe.com/ns/gufo/uax14#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+uax14:notARule a uax14:LineBreakRule ;
+    owl:differentFrom uax14:lb1 , uax14:lb2 , uax14:lb3 , uax14:lb4 , uax14:lb5 , uax14:lb6 , uax14:lb7 , uax14:lb8 , uax14:lb8a , uax14:lb9 , uax14:lb10 , uax14:lb11 , uax14:lb12 , uax14:lb12a , uax14:lb13 , uax14:lb14 , uax14:lb15a , uax14:lb15b , uax14:lb15c , uax14:lb15d , uax14:lb16 , uax14:lb17 , uax14:lb18 , uax14:lb19 , uax14:lb19a , uax14:lb20 , uax14:lb20a , uax14:lb21 , uax14:lb21a , uax14:lb21b , uax14:lb22 , uax14:lb23 , uax14:lb23a , uax14:lb24 , uax14:lb25 , uax14:lb26 , uax14:lb27 , uax14:lb28 , uax14:lb28a , uax14:lb29 , uax14:lb30 , uax14:lb30a , uax14:lb30b , uax14:lb31 .""" .
+

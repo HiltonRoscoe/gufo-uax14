@@ -1,0 +1,55 @@
+@prefix uax14: <https://hiltonroscoe.com/ns/gufo/uax14#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix cq: <https://hiltonroscoe.com/ns/gufo/cq#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+
+<https://hiltonroscoe.com/ns/gufo/uax14#foundational-cq> a owl:Ontology ;
+    dc:title "gUFO-Unicode Line Breaking Algorithm Phase 1 competency questions"@en ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    rdfs:comment "The spine imports gUFO and markup. The annex is the host specification and states the algorithm."@en .
+
+dcterms:license a owl:AnnotationProperty .
+
+<https://hiltonroscoe.com/ns/gufo/uax14#cq-imports-gufo> a cq:Question ;
+    cq:id "imports-gufo" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX owl: <http://www.w3.org/2002/07/owl#>
+        ASK { <https://hiltonroscoe.com/ns/gufo/uax14#> owl:imports <http://purl.org/nemo/gufo#> }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/uax14#cq-imports-markup> a cq:Question ;
+    cq:id "imports-markup" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX owl: <http://www.w3.org/2002/07/owl#>
+        ASK { <https://hiltonroscoe.com/ns/gufo/uax14#> owl:imports <https://hiltonroscoe.com/ns/gufo/markup#> }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/uax14#cq-host-annex> a cq:Question ;
+    cq:id "host-annex" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    rdfs:comment "The pinned annex is the host specification."@en ;
+    cq:sparql """PREFIX uax14: <https://hiltonroscoe.com/ns/gufo/uax14#>
+        PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+        ASK { uax14:annex14 a markup:HostSpecification }""" .
+
+<https://hiltonroscoe.com/ns/gufo/uax14#cq-defines-algorithm> a cq:Question ;
+    cq:id "defines-algorithm" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    rdfs:comment "The annex states the line breaking algorithm."@en ;
+    cq:sparql """PREFIX uax14: <https://hiltonroscoe.com/ns/gufo/uax14#>
+        PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+        ASK { uax14:annex14 markup:defines uax14:lineBreakingAlgorithm }""" .
+

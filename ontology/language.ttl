@@ -1,0 +1,45 @@
+@prefix uax14: <https://hiltonroscoe.com/ns/gufo/uax14#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+
+dcterms:license a owl:AnnotationProperty .
+skos:definition a owl:AnnotationProperty .
+cov:clauseNumber a owl:AnnotationProperty .
+
+<https://hiltonroscoe.com/ns/gufo/uax14#language> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/uax14#> ;
+    dc:title "gUFO-Unicode Line Breaking Algorithm language"@en ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    rdfs:comment """Reference rows, before any axiom.
+gUFO and markup are imported through the spine. No other ontology is imported.
+UAX #41 is T2. The citation-record module is ontology/references.ttl.
+The cited edition is the link to tr41-38.html. The modeled edition is UAX #41 revision 38, 2026-10-01.
+Not an import of https://hiltonroscoe.com/ns/gufo/uax41#. A catalog key is not a line breaking class.
+UAX #29 is T2. The regex notation is cited through catalog key UAX29.
+The modeled edition is UAX #29 revision 49, 2026-09-01.
+Not an import. A line break rule is not a segmentation boundary, so there is no alignsWith.
+The Unicode Standard, the character database, UAX #11, UTS #18, and UTS #51 are T4.
+No character class, East Asian width, general category, extended pictographic, or emoji-sequence class is declared here.
+UAX #9, UTS #55, UTS #35, CLDR, UTS #10, UAX #53, and UTN #54 are mentioned and are not incorporated.
+
+        Phase 2. The algorithm is one formal language. The publication that states it is an object in the spine examples.
+    """@en .
+uax14:LineBreakingAlgorithm a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:FormalLanguage ;
+    rdfs:label "line breaking algorithm"@en ;
+    skos:definition "The rule-set this annex states for deciding where a line may break."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. A specification language. No owner axiom of a formal language is false of this class. The publication is not this individual."@en ;
+    cov:clauseNumber "6-line-breaking-algorithm" .
+uax14:LineBreakingAlgorithm owl:equivalentClass [
+        a owl:Class ;
+        owl:oneOf ( uax14:lineBreakingAlgorithm )
+    ] .
+
+uax14:lineBreakingAlgorithm a uax14:LineBreakingAlgorithm ;
+    rdfs:label "line breaking algorithm of UAX #14 revision 57"@en .

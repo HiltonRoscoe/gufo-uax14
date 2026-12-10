@@ -1,0 +1,50 @@
+@prefix uax14: <https://hiltonroscoe.com/ns/gufo/uax14#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix cq: <https://hiltonroscoe.com/ns/gufo/cq#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+
+<https://hiltonroscoe.com/ns/gufo/uax14#definitions-cq> a owl:Ontology ;
+    dc:title "gUFO-Unicode Line Breaking Algorithm definition questions"@en ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    rdfs:comment "Positive: eleven terms, three rule marks, direct and indirect. Negative: a direct break is not a refused break."@en .
+
+dcterms:license a owl:AnnotationProperty .
+
+<https://hiltonroscoe.com/ns/gufo/uax14#cq-eleven-terms> a cq:Question ;
+    cq:id "eleven-defined-terms" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 11 ;
+    rdfs:comment "Section 2 defines eleven terms."@en ;
+    cq:sparql """PREFIX uax14: <https://hiltonroscoe.com/ns/gufo/uax14#>
+            SELECT ?term WHERE { ?term a uax14:DefinedTerm }""" .
+
+<https://hiltonroscoe.com/ns/gufo/uax14#cq-three-symbols> a cq:Question ;
+    cq:id "three-rule-symbols" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 3 ;
+    rdfs:comment "A rule uses one of three marks."@en ;
+    cq:sparql """PREFIX uax14: <https://hiltonroscoe.com/ns/gufo/uax14#>
+            SELECT ?mark WHERE { ?mark a uax14:RuleSymbol }""" .
+
+<https://hiltonroscoe.com/ns/gufo/uax14#cq-two-spacing-breaks> a cq:Question ;
+    cq:id "two-spacing-breaks" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 2 ;
+    rdfs:comment "Direct and indirect are the two spacing readings."@en ;
+    cq:sparql """PREFIX uax14: <https://hiltonroscoe.com/ns/gufo/uax14#>
+            SELECT ?break WHERE { ?break a uax14:SpacingBreak }""" .
+
+<https://hiltonroscoe.com/ns/gufo/uax14#cq-direct-is-not-prohibited> a cq:Question ;
+    cq:id "direct-is-not-prohibited" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    rdfs:comment "A direct break is not a refused break."@en ;
+    cq:probe """@prefix uax14: <https://hiltonroscoe.com/ns/gufo/uax14#> .
+uax14:directBreak a uax14:RuleSymbol .""" .
+

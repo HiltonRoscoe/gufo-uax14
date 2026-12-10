@@ -1,0 +1,76 @@
+@prefix uax14: <https://hiltonroscoe.com/ns/gufo/uax14#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+
+<https://hiltonroscoe.com/ns/gufo/uax14#> a owl:Ontology ;
+    owl:imports <http://purl.org/nemo/gufo#> , <https://hiltonroscoe.com/ns/gufo/markup#> ;
+    dc:title "gUFO-Unicode Line Breaking Algorithm spine"@en ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    rdfs:comment """
+        Phase 1 spine. gUFO and markup are imported. No other ontology is imported.
+        No domain class is declared in this module.
+
+        Reference rows, before any axiom of a construct. The same rows are in
+        docs/clause-map.md.
+
+        gUFO. Import. http://purl.org/nemo/gufo#
+        markup. Import. https://hiltonroscoe.com/ns/gufo/markup#
+        Publication, formal language, constraint, violation, amends, and alignsWith
+        stay in that namespace.
+
+        This annex. Unicode Standard Annex #14, Unicode Line Breaking Algorithm,
+        revision 57, 2026-09-01, Unicode 18.0.0.
+        The pin is references/tr14-57.html.
+        The undated latest URL is not the pin.
+        formalize-everything records that document as issued 2026-09-01
+        and tracks https://www.unicode.org/reports/tr14/.
+        It records one normative reference, UAX #41.
+        The pinned HTML links that reference to tr41-38.html.
+        No corrigendum of revision 57 is pinned.
+        Section 7 deletes the former pair table. This revision has no pair table.
+
+        UAX #41. T2. Cited edition is the bibliographic link tr41-38.html.
+        Modeled edition is UAX #41 revision 38, 2026-10-01, Unicode 18.0.0,
+        ontology https://hiltonroscoe.com/ns/gufo/uax41#.
+        The strings are not the same edition string. Citation record in
+        ontology/references.ttl. That module imports
+        https://hiltonroscoe.com/ns/gufo/citation#. This spine does not.
+        Not an import. Not a subclass. No alignsWith. A catalog key is not a
+        line breaking class.
+
+        UAX #29. T2. The rule notation is the notation of catalog key UAX29
+        in that UAX #41. Modeled edition is UAX #29 revision 49, 2026-09-01,
+        Unicode 18.0.0, ontology https://hiltonroscoe.com/ns/gufo/uax29#.
+        Not an import. A line break opportunity is not a segmentation boundary.
+        No alignsWith.
+
+        The Unicode Standard, Version 18.0.0. T4. gufo-unicode-core has no ontology.
+        The character database for Unicode 18.0.0, including LineBreak.txt. T4.
+        UAX #11, East Asian Width. T4. The repository has no ontology.
+        UTS #18. T4. No repository.
+        UTS #51. T4. The repository has no ontology.
+        No character, width, category, or emoji-sequence class is declared here.
+
+        UAX #9, UTS #55, UTS #35, CLDR, UTS #10, UAX #53, and UTN #54 are
+        mentioned and are not incorporated.
+
+        T1 matches nothing. This annex is not a named shared model.
+        The ontology license is CC BY 4.0.
+        uax14:specQuote is declared for local fidelity checks and must stay unused.
+        Clause numbers use https://hiltonroscoe.com/ns/gufo/coverage#clauseNumber.
+    """@en .
+
+uax14:specQuote a owl:AnnotationProperty ;
+    rdfs:label "specification quotation"@en ;
+    rdfs:comment "Local fidelity annotation. Committed files contain zero triples of this property."@en .
+
+# Shared coverage vocabulary. Declared here so this module is OWL 2 DL.
+# This module does not import https://hiltonroscoe.com/ns/gufo/coverage#.
+cov:clauseNumber a owl:AnnotationProperty .
+dcterms:license a owl:AnnotationProperty .

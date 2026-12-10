@@ -1,0 +1,72 @@
+@prefix uax14: <https://hiltonroscoe.com/ns/gufo/uax14#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+
+<https://hiltonroscoe.com/ns/gufo/uax14#coverage> a owl:Ontology ;
+    dc:title "gUFO-Unicode Line Breaking Algorithm clause coverage"@en ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    rdfs:comment "One registry entry per manifest leaf. Terms are https://hiltonroscoe.com/ns/gufo/coverage#. Not part of the reasoned ontology."@en .
+
+dcterms:license a owl:AnnotationProperty .
+
+uax14:Coverage-2-definitions a cov:ClauseCoverage ;
+    cov:clauseNumber "2-definitions" ;
+    cov:status "encoded" ;
+    cov:addressedBy uax14:DefinedTerm .
+
+uax14:Coverage-4-1-conformance a cov:ClauseCoverage ;
+    cov:clauseNumber "4-1-conformance" ;
+    cov:status "encoded" ;
+    cov:addressedBy uax14:ConformanceClause .
+
+uax14:Coverage-5-1-line-break-classes a cov:ClauseCoverage ;
+    cov:clauseNumber "5-1-line-break-classes" ;
+    cov:status "encoded" ;
+    cov:addressedBy uax14:LineBreakClass .
+
+uax14:Coverage-5-character-assignments a cov:ClauseCoverage ;
+    cov:clauseNumber "5-character-assignments" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "LineBreak.txt and DerivedLineBreak.txt assign these classes to code points for Unicode 18.0.0. That assignment is the character database. This ontology does not copy the assignment, and it declares no character class." .
+
+uax14:Coverage-6-line-breaking-algorithm a cov:ClauseCoverage ;
+    cov:clauseNumber "6-line-breaking-algorithm" ;
+    cov:status "encoded" ;
+    cov:addressedBy uax14:LineBreakingAlgorithm .
+
+uax14:Coverage-6-rule-order a cov:ClauseCoverage ;
+    cov:clauseNumber "6-rule-order" ;
+    cov:status "encoded" ;
+    cov:addressedBy uax14:immediatelyPrecedes .
+
+uax14:Coverage-6-1-non-tailorable-rules a cov:ClauseCoverage ;
+    cov:clauseNumber "6-1-non-tailorable-rules" ;
+    cov:status "encoded" ;
+    cov:addressedBy uax14:NonTailorableRule .
+
+uax14:Coverage-6-2-tailorable-rules a cov:ClauseCoverage ;
+    cov:clauseNumber "6-2-tailorable-rules" ;
+    cov:status "encoded" ;
+    cov:addressedBy uax14:TailorableRule .
+
+uax14:Coverage-6-first-match a cov:ClauseCoverage ;
+    cov:clauseNumber "6-first-match" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Section 6 applies the named rules in immediatelyPrecedes order and stops at the first rule that decides a position. OWL 2 DL names that order and does not state the left-to-right scan over a string." .
+
+uax14:Coverage-6-external-properties a cov:ClauseCoverage ;
+    cov:clauseNumber "6-external-properties" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "LB15a, LB15b, LB19a, LB21a, LB28a, LB30, and LB30b consult East Asian width, General_Category, or Extended_Pictographic. Those properties are not line breaking classes. UAX #11 has no ontology, and the character database is not imported, so this module does not declare them. SA keeps two LB1 defaults for that reason." .
+
+uax14:Coverage-7-deleted-pair-table a cov:ClauseCoverage ;
+    cov:clauseNumber "7-deleted-pair-table" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Section 7 withdraws the former pair-table implementation and states no pair-table axiom. The numbered rules are the algorithm of this revision." .
+

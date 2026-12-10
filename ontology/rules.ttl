@@ -1,0 +1,344 @@
+@prefix uax14: <https://hiltonroscoe.com/ns/gufo/uax14#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+
+dcterms:license a owl:AnnotationProperty .
+skos:definition a owl:AnnotationProperty .
+cov:clauseNumber a owl:AnnotationProperty .
+
+<https://hiltonroscoe.com/ns/gufo/uax14#rules> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/uax14#> ;
+    dc:title "gUFO-Unicode Line Breaking Algorithm rules"@en ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    rdfs:comment """Reference rows, before any axiom.
+gUFO and markup are imported through the spine. No other ontology is imported.
+UAX #41 is T2. The citation-record module is ontology/references.ttl.
+The cited edition is the link to tr41-38.html. The modeled edition is UAX #41 revision 38, 2026-10-01.
+Not an import of https://hiltonroscoe.com/ns/gufo/uax41#. A catalog key is not a line breaking class.
+UAX #29 is T2. The regex notation is cited through catalog key UAX29.
+The modeled edition is UAX #29 revision 49, 2026-09-01.
+Not an import. A line break rule is not a segmentation boundary, so there is no alignsWith.
+The Unicode Standard, the character database, UAX #11, UTS #18, and UTS #51 are T4.
+No character class, East Asian width, general category, extended pictographic, or emoji-sequence class is declared here.
+UAX #9, UTS #55, UTS #35, CLDR, UTS #10, UAX #53, and UTN #54 are mentioned and are not incorporated.
+
+        Phase 5. The forty-four numbered rules. Thirteen are non-tailorable and thirty-one are tailorable.
+        The ontology names each rule and the order of the names. It does not scan a string.
+        No owner axiom of markup:Constraint is false of a line break rule.
+    """@en .
+uax14:LineBreakRule a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:Constraint ;
+    rdfs:label "line break rule"@en ;
+    skos:definition "An abstract individual that names one numbered rule of this annex."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. No owner axiom of markup:Constraint is false of this class. This revision names forty-four rules and no forty-fifth. The set is closed. Naming a rule does not scan a string."@en ;
+    cov:clauseNumber "6-line-breaking-algorithm" .
+uax14:LineBreakRule owl:equivalentClass [
+        a owl:Class ;
+        owl:oneOf ( uax14:lb1 uax14:lb2 uax14:lb3 uax14:lb4 uax14:lb5 uax14:lb6 uax14:lb7 uax14:lb8 uax14:lb8a uax14:lb9 uax14:lb10 uax14:lb11 uax14:lb12 uax14:lb12a uax14:lb13 uax14:lb14 uax14:lb15a uax14:lb15b uax14:lb15c uax14:lb15d uax14:lb16 uax14:lb17 uax14:lb18 uax14:lb19 uax14:lb19a uax14:lb20 uax14:lb20a uax14:lb21 uax14:lb21a uax14:lb21b uax14:lb22 uax14:lb23 uax14:lb23a uax14:lb24 uax14:lb25 uax14:lb26 uax14:lb27 uax14:lb28 uax14:lb28a uax14:lb29 uax14:lb30 uax14:lb30a uax14:lb30b uax14:lb31 )
+    ] .
+[] a owl:AllDifferent ;
+    owl:members ( uax14:lb1 uax14:lb2 uax14:lb3 uax14:lb4 uax14:lb5 uax14:lb6 uax14:lb7 uax14:lb8 uax14:lb8a uax14:lb9 uax14:lb10 uax14:lb11 uax14:lb12 uax14:lb12a uax14:lb13 uax14:lb14 uax14:lb15a uax14:lb15b uax14:lb15c uax14:lb15d uax14:lb16 uax14:lb17 uax14:lb18 uax14:lb19 uax14:lb19a uax14:lb20 uax14:lb20a uax14:lb21 uax14:lb21a uax14:lb21b uax14:lb22 uax14:lb23 uax14:lb23a uax14:lb24 uax14:lb25 uax14:lb26 uax14:lb27 uax14:lb28 uax14:lb28a uax14:lb29 uax14:lb30 uax14:lb30a uax14:lb30b uax14:lb31 ) .
+uax14:NonTailorableRule a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf uax14:LineBreakRule ;
+    rdfs:label "non-tailorable line break rule"@en ;
+    skos:definition "A numbered rule whose break decisions an implementation may not tailor."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The thirteen rules of section 6.1. No owner axiom of a line break rule is false of this subclass."@en ;
+    cov:clauseNumber "6-1-non-tailorable-rules" .
+uax14:NonTailorableRule owl:equivalentClass [
+        a owl:Class ;
+        owl:oneOf ( uax14:lb1 uax14:lb2 uax14:lb3 uax14:lb4 uax14:lb5 uax14:lb6 uax14:lb7 uax14:lb8 uax14:lb8a uax14:lb9 uax14:lb10 uax14:lb11 uax14:lb12 )
+    ] .
+uax14:TailorableRule a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf uax14:LineBreakRule ;
+    rdfs:label "tailorable line break rule"@en ;
+    skos:definition "A numbered rule an implementation may replace when the non-tailorable decisions stay in force and the tailoring is disclosed."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The thirty-one rules of section 6.2. No owner axiom of a line break rule is false of this subclass."@en ;
+    cov:clauseNumber "6-2-tailorable-rules" .
+uax14:TailorableRule owl:equivalentClass [
+        a owl:Class ;
+        owl:oneOf ( uax14:lb12a uax14:lb13 uax14:lb14 uax14:lb15a uax14:lb15b uax14:lb15c uax14:lb15d uax14:lb16 uax14:lb17 uax14:lb18 uax14:lb19 uax14:lb19a uax14:lb20 uax14:lb20a uax14:lb21 uax14:lb21a uax14:lb21b uax14:lb22 uax14:lb23 uax14:lb23a uax14:lb24 uax14:lb25 uax14:lb26 uax14:lb27 uax14:lb28 uax14:lb28a uax14:lb29 uax14:lb30 uax14:lb30a uax14:lb30b uax14:lb31 )
+    ] .
+
+[] a owl:AllDisjointClasses ;
+    owl:members ( uax14:NonTailorableRule uax14:TailorableRule ) .
+
+uax14:immediatelyPrecedes a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "immediately precedes"@en ;
+    skos:definition "The next numbered rule in the order this revision lists them."@en ;
+    rdfs:comment "Functional, so a rule has at most one successor. The chain is the list order. It is not the left-to-right scan that stops at the first match."@en ;
+    rdfs:domain uax14:LineBreakRule ;
+    rdfs:range uax14:LineBreakRule ;
+    cov:clauseNumber "6-rule-order" .
+
+uax14:lb1 a uax14:LineBreakRule , uax14:NonTailorableRule ;
+    rdfs:label "LB1"@en ;
+    rdfs:comment "Each code point receives one line breaking class. AI, CB, CJ, SA, SG, and XX are replaced before the later rules when no outside criterion selects another replacement."@en ;
+    cov:clauseNumber "6-1-non-tailorable-rules" .
+
+uax14:lb2 a uax14:LineBreakRule , uax14:NonTailorableRule ;
+    rdfs:label "LB2"@en ;
+    rdfs:comment "The position before the first character is not a break."@en ;
+    cov:clauseNumber "6-1-non-tailorable-rules" .
+
+uax14:lb3 a uax14:LineBreakRule , uax14:NonTailorableRule ;
+    rdfs:label "LB3"@en ;
+    rdfs:comment "The position after the last character is a break."@en ;
+    cov:clauseNumber "6-1-non-tailorable-rules" .
+
+uax14:lb4 a uax14:LineBreakRule , uax14:NonTailorableRule ;
+    rdfs:label "LB4"@en ;
+    rdfs:comment "A break is required after a mandatory break."@en ;
+    cov:clauseNumber "6-1-non-tailorable-rules" .
+
+uax14:lb5 a uax14:LineBreakRule , uax14:NonTailorableRule ;
+    rdfs:label "LB5"@en ;
+    rdfs:comment "A carriage return followed by a line feed is one break, and a lone carriage return, line feed, or next-line is a required break."@en ;
+    cov:clauseNumber "6-1-non-tailorable-rules" .
+
+uax14:lb6 a uax14:LineBreakRule , uax14:NonTailorableRule ;
+    rdfs:label "LB6"@en ;
+    rdfs:comment "No break is allowed before a mandatory break, carriage return, line feed, or next-line."@en ;
+    cov:clauseNumber "6-1-non-tailorable-rules" .
+
+uax14:lb7 a uax14:LineBreakRule , uax14:NonTailorableRule ;
+    rdfs:label "LB7"@en ;
+    rdfs:comment "No break is allowed before a space or a zero width space."@en ;
+    cov:clauseNumber "6-1-non-tailorable-rules" .
+
+uax14:lb8 a uax14:LineBreakRule , uax14:NonTailorableRule ;
+    rdfs:label "LB8"@en ;
+    rdfs:comment "A break is allowed before a character that follows a zero width space, including when spaces intervene."@en ;
+    cov:clauseNumber "6-1-non-tailorable-rules" .
+
+uax14:lb8a a uax14:LineBreakRule , uax14:NonTailorableRule ;
+    rdfs:label "LB8a"@en ;
+    rdfs:comment "No break is allowed after a zero width joiner."@en ;
+    cov:clauseNumber "6-1-non-tailorable-rules" .
+
+uax14:lb9 a uax14:LineBreakRule , uax14:NonTailorableRule ;
+    rdfs:label "LB9"@en ;
+    rdfs:comment "A combining mark stays with the base that precedes it."@en ;
+    cov:clauseNumber "6-1-non-tailorable-rules" .
+
+uax14:lb10 a uax14:LineBreakRule , uax14:NonTailorableRule ;
+    rdfs:label "LB10"@en ;
+    rdfs:comment "A combining mark or zero width joiner that the previous rule did not attach is treated as an ordinary alphabetic."@en ;
+    cov:clauseNumber "6-1-non-tailorable-rules" .
+
+uax14:lb11 a uax14:LineBreakRule , uax14:NonTailorableRule ;
+    rdfs:label "LB11"@en ;
+    rdfs:comment "No break is allowed on either side of a word joiner."@en ;
+    cov:clauseNumber "6-1-non-tailorable-rules" .
+
+uax14:lb12 a uax14:LineBreakRule , uax14:NonTailorableRule ;
+    rdfs:label "LB12"@en ;
+    rdfs:comment "No break is allowed after glue."@en ;
+    cov:clauseNumber "6-1-non-tailorable-rules" .
+
+uax14:lb12a a uax14:LineBreakRule , uax14:TailorableRule ;
+    rdfs:label "LB12a"@en ;
+    rdfs:comment "No break is allowed before glue except after space, hyphen, or unambiguous hyphen."@en ;
+    cov:clauseNumber "6-2-tailorable-rules" .
+
+uax14:lb13 a uax14:LineBreakRule , uax14:TailorableRule ;
+    rdfs:label "LB13"@en ;
+    rdfs:comment "No break is allowed before close punctuation, close parenthesis, exclamation or interrogation, or a numeric symbol."@en ;
+    cov:clauseNumber "6-2-tailorable-rules" .
+
+uax14:lb14 a uax14:LineBreakRule , uax14:TailorableRule ;
+    rdfs:label "LB14"@en ;
+    rdfs:comment "No break is allowed after open punctuation, even when spaces intervene."@en ;
+    cov:clauseNumber "6-2-tailorable-rules" .
+
+uax14:lb15a a uax14:LineBreakRule , uax14:TailorableRule ;
+    rdfs:label "LB15a"@en ;
+    rdfs:comment "No break is allowed after an opening quotation in the positions this rule names, even when spaces intervene."@en ;
+    cov:clauseNumber "6-2-tailorable-rules" .
+
+uax14:lb15b a uax14:LineBreakRule , uax14:TailorableRule ;
+    rdfs:label "LB15b"@en ;
+    rdfs:comment "No break is allowed before a closing quotation in the positions this rule names."@en ;
+    cov:clauseNumber "6-2-tailorable-rules" .
+
+uax14:lb15c a uax14:LineBreakRule , uax14:TailorableRule ;
+    rdfs:label "LB15c"@en ;
+    rdfs:comment "A break is allowed between a space and an infix separator when a number follows."@en ;
+    cov:clauseNumber "6-2-tailorable-rules" .
+
+uax14:lb15d a uax14:LineBreakRule , uax14:TailorableRule ;
+    rdfs:label "LB15d"@en ;
+    rdfs:comment "Otherwise no break is allowed before an infix separator."@en ;
+    cov:clauseNumber "6-2-tailorable-rules" .
+
+uax14:lb16 a uax14:LineBreakRule , uax14:TailorableRule ;
+    rdfs:label "LB16"@en ;
+    rdfs:comment "No break is allowed between close punctuation or close parenthesis and a nonstarter, even when spaces intervene."@en ;
+    cov:clauseNumber "6-2-tailorable-rules" .
+
+uax14:lb17 a uax14:LineBreakRule , uax14:TailorableRule ;
+    rdfs:label "LB17"@en ;
+    rdfs:comment "No break is allowed between two break-before-and-after characters, even when spaces intervene."@en ;
+    cov:clauseNumber "6-2-tailorable-rules" .
+
+uax14:lb18 a uax14:LineBreakRule , uax14:TailorableRule ;
+    rdfs:label "LB18"@en ;
+    rdfs:comment "A break is allowed after a space."@en ;
+    cov:clauseNumber "6-2-tailorable-rules" .
+
+uax14:lb19 a uax14:LineBreakRule , uax14:TailorableRule ;
+    rdfs:label "LB19"@en ;
+    rdfs:comment "No break is allowed before a quotation that is not initial, or after a quotation that is not final."@en ;
+    cov:clauseNumber "6-2-tailorable-rules" .
+
+uax14:lb19a a uax14:LineBreakRule , uax14:TailorableRule ;
+    rdfs:label "LB19a"@en ;
+    rdfs:comment "Outside East Asian width, no break is allowed on either side of a quotation."@en ;
+    cov:clauseNumber "6-2-tailorable-rules" .
+
+uax14:lb20 a uax14:LineBreakRule , uax14:TailorableRule ;
+    rdfs:label "LB20"@en ;
+    rdfs:comment "A break is allowed on either side of a contingent break that LB1 did not replace."@en ;
+    cov:clauseNumber "6-2-tailorable-rules" .
+
+uax14:lb20a a uax14:LineBreakRule , uax14:TailorableRule ;
+    rdfs:label "LB20a"@en ;
+    rdfs:comment "No break is allowed after a hyphen that begins a word."@en ;
+    cov:clauseNumber "6-2-tailorable-rules" .
+
+uax14:lb21 a uax14:LineBreakRule , uax14:TailorableRule ;
+    rdfs:label "LB21"@en ;
+    rdfs:comment "No break is allowed before a hyphen, a break-after, or a nonstarter, aside from decisions an earlier rule already made."@en ;
+    cov:clauseNumber "6-2-tailorable-rules" .
+
+uax14:lb21a a uax14:LineBreakRule , uax14:TailorableRule ;
+    rdfs:label "LB21a"@en ;
+    rdfs:comment "No break is allowed after a hyphen that sits between a Hebrew letter and a character that is not Hebrew."@en ;
+    cov:clauseNumber "6-2-tailorable-rules" .
+
+uax14:lb21b a uax14:LineBreakRule , uax14:TailorableRule ;
+    rdfs:label "LB21b"@en ;
+    rdfs:comment "No break is allowed between a solidus and a Hebrew letter."@en ;
+    cov:clauseNumber "6-2-tailorable-rules" .
+
+uax14:lb22 a uax14:LineBreakRule , uax14:TailorableRule ;
+    rdfs:label "LB22"@en ;
+    rdfs:comment "No break is allowed before an ellipsis."@en ;
+    cov:clauseNumber "6-2-tailorable-rules" .
+
+uax14:lb23 a uax14:LineBreakRule , uax14:TailorableRule ;
+    rdfs:label "LB23"@en ;
+    rdfs:comment "No break is allowed between a number and a letter."@en ;
+    cov:clauseNumber "6-2-tailorable-rules" .
+
+uax14:lb23a a uax14:LineBreakRule , uax14:TailorableRule ;
+    rdfs:label "LB23a"@en ;
+    rdfs:comment "No break is allowed between a numeric prefix and an ideograph, or between an ideograph and a numeric postfix."@en ;
+    cov:clauseNumber "6-2-tailorable-rules" .
+
+uax14:lb24 a uax14:LineBreakRule , uax14:TailorableRule ;
+    rdfs:label "LB24"@en ;
+    rdfs:comment "No break is allowed between a numeric prefix or postfix and a letter, in either order."@en ;
+    cov:clauseNumber "6-2-tailorable-rules" .
+
+uax14:lb25 a uax14:LineBreakRule , uax14:TailorableRule ;
+    rdfs:label "LB25"@en ;
+    rdfs:comment "No break is allowed inside a number, including the closing punctuation this rule keeps with the number."@en ;
+    cov:clauseNumber "6-2-tailorable-rules" .
+
+uax14:lb26 a uax14:LineBreakRule , uax14:TailorableRule ;
+    rdfs:label "LB26"@en ;
+    rdfs:comment "No break is allowed inside one Korean syllable."@en ;
+    cov:clauseNumber "6-2-tailorable-rules" .
+
+uax14:lb27 a uax14:LineBreakRule , uax14:TailorableRule ;
+    rdfs:label "LB27"@en ;
+    rdfs:comment "A Korean syllable block is treated as an ideograph."@en ;
+    cov:clauseNumber "6-2-tailorable-rules" .
+
+uax14:lb28 a uax14:LineBreakRule , uax14:TailorableRule ;
+    rdfs:label "LB28"@en ;
+    rdfs:comment "No break is allowed between two ordinary alphabetics."@en ;
+    cov:clauseNumber "6-2-tailorable-rules" .
+
+uax14:lb28a a uax14:LineBreakRule , uax14:TailorableRule ;
+    rdfs:label "LB28a"@en ;
+    rdfs:comment "No break is allowed inside one orthographic syllable of a Brahmic script."@en ;
+    cov:clauseNumber "6-2-tailorable-rules" .
+
+uax14:lb29 a uax14:LineBreakRule , uax14:TailorableRule ;
+    rdfs:label "LB29"@en ;
+    rdfs:comment "No break is allowed between numeric punctuation and an alphabetic."@en ;
+    cov:clauseNumber "6-2-tailorable-rules" .
+
+uax14:lb30 a uax14:LineBreakRule , uax14:TailorableRule ;
+    rdfs:label "LB30"@en ;
+    rdfs:comment "No break is allowed between a letter, number, or ordinary symbol and an opening punctuation mark, or between a closing punctuation mark and a letter, number, or ordinary symbol."@en ;
+    cov:clauseNumber "6-2-tailorable-rules" .
+
+uax14:lb30a a uax14:LineBreakRule , uax14:TailorableRule ;
+    rdfs:label "LB30a"@en ;
+    rdfs:comment "Two regional indicators may break only when an even number of regional indicators already precede that pair."@en ;
+    cov:clauseNumber "6-2-tailorable-rules" .
+
+uax14:lb30b a uax14:LineBreakRule , uax14:TailorableRule ;
+    rdfs:label "LB30b"@en ;
+    rdfs:comment "No break is allowed between an emoji base and an emoji modifier."@en ;
+    cov:clauseNumber "6-2-tailorable-rules" .
+
+uax14:lb31 a uax14:LineBreakRule , uax14:TailorableRule ;
+    rdfs:label "LB31"@en ;
+    rdfs:comment "Every position that no earlier rule decided is a break."@en ;
+    cov:clauseNumber "6-2-tailorable-rules" .
+
+uax14:lb1 uax14:immediatelyPrecedes uax14:lb2 .
+uax14:lb2 uax14:immediatelyPrecedes uax14:lb3 .
+uax14:lb3 uax14:immediatelyPrecedes uax14:lb4 .
+uax14:lb4 uax14:immediatelyPrecedes uax14:lb5 .
+uax14:lb5 uax14:immediatelyPrecedes uax14:lb6 .
+uax14:lb6 uax14:immediatelyPrecedes uax14:lb7 .
+uax14:lb7 uax14:immediatelyPrecedes uax14:lb8 .
+uax14:lb8 uax14:immediatelyPrecedes uax14:lb8a .
+uax14:lb8a uax14:immediatelyPrecedes uax14:lb9 .
+uax14:lb9 uax14:immediatelyPrecedes uax14:lb10 .
+uax14:lb10 uax14:immediatelyPrecedes uax14:lb11 .
+uax14:lb11 uax14:immediatelyPrecedes uax14:lb12 .
+uax14:lb12 uax14:immediatelyPrecedes uax14:lb12a .
+uax14:lb12a uax14:immediatelyPrecedes uax14:lb13 .
+uax14:lb13 uax14:immediatelyPrecedes uax14:lb14 .
+uax14:lb14 uax14:immediatelyPrecedes uax14:lb15a .
+uax14:lb15a uax14:immediatelyPrecedes uax14:lb15b .
+uax14:lb15b uax14:immediatelyPrecedes uax14:lb15c .
+uax14:lb15c uax14:immediatelyPrecedes uax14:lb15d .
+uax14:lb15d uax14:immediatelyPrecedes uax14:lb16 .
+uax14:lb16 uax14:immediatelyPrecedes uax14:lb17 .
+uax14:lb17 uax14:immediatelyPrecedes uax14:lb18 .
+uax14:lb18 uax14:immediatelyPrecedes uax14:lb19 .
+uax14:lb19 uax14:immediatelyPrecedes uax14:lb19a .
+uax14:lb19a uax14:immediatelyPrecedes uax14:lb20 .
+uax14:lb20 uax14:immediatelyPrecedes uax14:lb20a .
+uax14:lb20a uax14:immediatelyPrecedes uax14:lb21 .
+uax14:lb21 uax14:immediatelyPrecedes uax14:lb21a .
+uax14:lb21a uax14:immediatelyPrecedes uax14:lb21b .
+uax14:lb21b uax14:immediatelyPrecedes uax14:lb22 .
+uax14:lb22 uax14:immediatelyPrecedes uax14:lb23 .
+uax14:lb23 uax14:immediatelyPrecedes uax14:lb23a .
+uax14:lb23a uax14:immediatelyPrecedes uax14:lb24 .
+uax14:lb24 uax14:immediatelyPrecedes uax14:lb25 .
+uax14:lb25 uax14:immediatelyPrecedes uax14:lb26 .
+uax14:lb26 uax14:immediatelyPrecedes uax14:lb27 .
+uax14:lb27 uax14:immediatelyPrecedes uax14:lb28 .
+uax14:lb28 uax14:immediatelyPrecedes uax14:lb28a .
+uax14:lb28a uax14:immediatelyPrecedes uax14:lb29 .
+uax14:lb29 uax14:immediatelyPrecedes uax14:lb30 .
+uax14:lb30 uax14:immediatelyPrecedes uax14:lb30a .
+uax14:lb30a uax14:immediatelyPrecedes uax14:lb30b .
+uax14:lb30b uax14:immediatelyPrecedes uax14:lb31 .
+
+[] a owl:AllDisjointClasses ;
+    owl:members ( uax14:LineBreakRule uax14:LineBreakingAlgorithm uax14:ConformanceClause uax14:DefinedTerm uax14:LineBreakClass ) .

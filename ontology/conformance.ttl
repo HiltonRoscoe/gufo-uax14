@@ -1,0 +1,52 @@
+@prefix uax14: <https://hiltonroscoe.com/ns/gufo/uax14#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+
+dcterms:license a owl:AnnotationProperty .
+skos:definition a owl:AnnotationProperty .
+cov:clauseNumber a owl:AnnotationProperty .
+
+<https://hiltonroscoe.com/ns/gufo/uax14#conformance> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/uax14#> ;
+    dc:title "gUFO-Unicode Line Breaking Algorithm conformance"@en ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    rdfs:comment """Reference rows, before any axiom.
+gUFO and markup are imported through the spine. No other ontology is imported.
+UAX #41 is T2. The citation-record module is ontology/references.ttl.
+The cited edition is the link to tr41-38.html. The modeled edition is UAX #41 revision 38, 2026-10-01.
+Not an import of https://hiltonroscoe.com/ns/gufo/uax41#. A catalog key is not a line breaking class.
+UAX #29 is T2. The regex notation is cited through catalog key UAX29.
+The modeled edition is UAX #29 revision 49, 2026-09-01.
+Not an import. A line break rule is not a segmentation boundary, so there is no alignsWith.
+The Unicode Standard, the character database, UAX #11, UTS #18, and UTS #51 are T4.
+No character class, East Asian width, general category, extended pictographic, or emoji-sequence class is declared here.
+UAX #9, UTS #55, UTS #35, CLDR, UTS #10, UAX #53, and UTN #54 are mentioned and are not incorporated.
+
+        Phase 2. The two conformance clauses. No owner axiom of a constraint is false of a conformance clause: a clause is the same rule for every implementation, and it does not itself obtain or fail.
+    """@en .
+uax14:ConformanceClause a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:Constraint ;
+    rdfs:label "conformance clause"@en ;
+    skos:definition "A constraint an implementation meets when it claims to determine line breaks by this algorithm."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. No owner axiom of markup:Constraint is false of this class. Every clause is a constraint. The set is the two clauses of section 4.1 and no third."@en ;
+    cov:clauseNumber "4-1-conformance" .
+uax14:ConformanceClause owl:equivalentClass [
+        a owl:Class ;
+        owl:oneOf ( uax14:c1 uax14:c2 )
+    ] .
+[] a owl:AllDifferent ;
+    owl:members ( uax14:c1 uax14:c2 ) .
+
+uax14:c1 a uax14:ConformanceClause ;
+    rdfs:label "UAX14-C1"@en ;
+    rdfs:comment "An implementation that claims this algorithm yields every mandatory break and every break opportunity the non-tailorable rules require, yields none that those rules forbid, and discloses any tailoring of the tailorable rules."@en .
+
+uax14:c2 a uax14:ConformanceClause ;
+    rdfs:label "UAX14-C2"@en ;
+    rdfs:comment "An implementation whose default meets C1, and which also applies a higher-level override, discloses that override and documents any departure from the non-tailorable rules."@en .

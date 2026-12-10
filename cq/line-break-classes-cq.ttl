@@ -1,0 +1,96 @@
+@prefix uax14: <https://hiltonroscoe.com/ns/gufo/uax14#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix cq: <https://hiltonroscoe.com/ns/gufo/cq#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+
+<https://hiltonroscoe.com/ns/gufo/uax14#line-break-classes-cq> a owl:Ontology ;
+    dc:title "gUFO-Unicode Line Breaking Algorithm class questions"@en ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    rdfs:comment "Positive: forty-nine classes, the table groups, and the four default replacements. Negative: a break-opportunity class is not non-tailorable, and AI does not resolve to numeric."@en .
+
+dcterms:license a owl:AnnotationProperty .
+
+<https://hiltonroscoe.com/ns/gufo/uax14#cq-forty-nine-classes> a cq:Question ;
+    cq:id "forty-nine-classes" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 49 ;
+    rdfs:comment "Table 1 names forty-nine line breaking classes."@en ;
+    cq:sparql """PREFIX uax14: <https://hiltonroscoe.com/ns/gufo/uax14#>
+            SELECT ?class WHERE { ?class a uax14:LineBreakClass }""" .
+
+<https://hiltonroscoe.com/ns/gufo/uax14#cq-eleven-non-tailorable-classes> a cq:Question ;
+    cq:id "eleven-non-tailorable-classes" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 11 ;
+    rdfs:comment "Table 1 groups eleven classes as non-tailorable."@en ;
+    cq:sparql """PREFIX uax14: <https://hiltonroscoe.com/ns/gufo/uax14#>
+            SELECT ?class WHERE { ?class a uax14:NonTailorableLineBreakClass }""" .
+
+<https://hiltonroscoe.com/ns/gufo/uax14#cq-six-resolvable> a cq:Question ;
+    cq:id "six-resolvable-classes" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 6 ;
+    rdfs:comment "LB1 replaces six classes."@en ;
+    cq:sparql """PREFIX uax14: <https://hiltonroscoe.com/ns/gufo/uax14#>
+            SELECT ?class WHERE { ?class a uax14:ResolvableLineBreakClass }""" .
+
+<https://hiltonroscoe.com/ns/gufo/uax14#cq-ai-resolves-to-al> a cq:Question ;
+    cq:id "ai-resolves-to-al" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    rdfs:comment "With no outside criterion, AI is replaced by AL."@en ;
+    cq:sparql """PREFIX uax14: <https://hiltonroscoe.com/ns/gufo/uax14#>
+            ASK { uax14:ai uax14:defaultResolution uax14:al }""" .
+
+<https://hiltonroscoe.com/ns/gufo/uax14#cq-cj-resolves-to-ns> a cq:Question ;
+    cq:id "cj-resolves-to-ns" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    rdfs:comment "With no outside criterion, CJ is replaced by NS."@en ;
+    cq:sparql """PREFIX uax14: <https://hiltonroscoe.com/ns/gufo/uax14#>
+            ASK { uax14:cj uax14:defaultResolution uax14:ns }""" .
+
+<https://hiltonroscoe.com/ns/gufo/uax14#cq-groups-disjoint> a cq:Question ;
+    cq:id "class-groups-disjoint" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left uax14:NonTailorableLineBreakClass ;
+    cq:right uax14:BreakOpportunityClass ;
+    rdfs:comment "A non-tailorable class is not a break-opportunity class."@en .
+
+<https://hiltonroscoe.com/ns/gufo/uax14#cq-break-opportunity-is-not-non-tailorable> a cq:Question ;
+    cq:id "break-opportunity-is-not-non-tailorable" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    rdfs:comment "B2 is not a non-tailorable class."@en ;
+    cq:probe """@prefix uax14: <https://hiltonroscoe.com/ns/gufo/uax14#> .
+uax14:b2 a uax14:NonTailorableLineBreakClass .""" .
+
+<https://hiltonroscoe.com/ns/gufo/uax14#cq-ai-does-not-resolve-to-nu> a cq:Question ;
+    cq:id "ai-does-not-resolve-to-nu" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    rdfs:comment "AI has one default replacement, and it is not NU."@en ;
+    cq:probe """@prefix uax14: <https://hiltonroscoe.com/ns/gufo/uax14#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+uax14:defaultResolution a owl:ObjectProperty .
+uax14:ai uax14:defaultResolution uax14:nu .""" .
+
+<https://hiltonroscoe.com/ns/gufo/uax14#cq-fiftieth-class> a cq:Question ;
+    cq:id "fiftieth-class" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    rdfs:comment "A fiftieth line breaking class is not this revision."@en ;
+    cq:probe """@prefix uax14: <https://hiltonroscoe.com/ns/gufo/uax14#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+uax14:notAClass a uax14:LineBreakClass ;
+    owl:differentFrom uax14:bk , uax14:cr , uax14:lf , uax14:cm , uax14:nl , uax14:sg , uax14:wj , uax14:zw , uax14:gl , uax14:sp , uax14:zwj , uax14:b2 , uax14:ba , uax14:bb , uax14:hy , uax14:hh , uax14:cb , uax14:cl , uax14:cp , uax14:ex , uax14:in , uax14:ns , uax14:op , uax14:qu , uax14:is , uax14:nu , uax14:po , uax14:pr , uax14:sy , uax14:ai , uax14:ak , uax14:al , uax14:ap , uax14:as , uax14:cj , uax14:eb , uax14:em , uax14:h2 , uax14:h3 , uax14:hl , uax14:id , uax14:jl , uax14:jv , uax14:jt , uax14:ri , uax14:sa , uax14:vf , uax14:vi , uax14:xx .""" .
+
